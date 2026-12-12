@@ -29,7 +29,7 @@ with tempfile.TemporaryDirectory(prefix="site-wheel-smoke-") as directory:
     for relative in (
         "index.html", "blog/index.html", "blog/2024/01/hello/index.html", "404.html",
         "feed.xml", "sitemap.xml", "static/css/style.css", "static/css/custom.css",
-        "static/js/recency-badges.js",
+        "static/js/recency-badges.js", "static/images/loaves.svg",
     ):
         assert (output / relative).is_file(), f"Wheel build is missing {relative}"
     page = (output / "blog/2024/01/hello/index.html").read_text(encoding="utf-8")

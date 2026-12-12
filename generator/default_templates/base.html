@@ -6,6 +6,37 @@
     <title>{% block title %}{{ title }}{% endblock %} - {{ site.title }}</title>
     <meta name="description" content="{% block description %}{{ page_description or site.description }}{% endblock %}">
     <meta name="author" content="{{ site.author }}">
+    <link rel="icon" type="image/svg+xml" href="{{ site_url('static/images/loaves.svg') }}">
+    <script>
+    // Restore an explicit choice before the first paint. Site previews can set their own scheme.
+    (() => {
+        const root = document.documentElement;
+        const preset = root.dataset.theme;
+        const key = 'dtupper-blog-theme';
+        if (!preset) {
+            try {
+                if (localStorage.getItem(key) === 'light') root.dataset.theme = 'light';
+            } catch { /* Storage may be disabled. */ }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.querySelector('.theme-toggle');
+            if (!button) return;
+            function updateLabel() {
+                const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+                button.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+            }
+            updateLabel();
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+                updateLabel();
+                if (!preset) {
+                    try { localStorage.setItem(key, root.dataset.theme); } catch { /* Session only. */ }
+                }
+            });
+        });
+    })();
+    </script>
     <link rel="stylesheet" href="{{ site_url('static/css/style.css') }}">
     <link rel="stylesheet" href="{{ site_url('static/css/custom.css') }}">
     {% if has_feed %}

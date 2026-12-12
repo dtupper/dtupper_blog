@@ -165,9 +165,14 @@ capture filters, and preview limitations.
 
 ## Using the default theme in a content repo
 
-The editorial styling is the bundled default, including automatic light/dark
-mode based on the reader's system preference. No theme setting is needed in
-`site.yaml`.
+The bundled theme uses the Loaves mark and the Daybreak blue palette.
+New visitors start in dark mode. The header button switches between dark and
+light and remembers the selection in local storage when available. With
+JavaScript disabled, pages stay dark and the button stays hidden.
+
+To replace the header mark and favicon, supply `static/images/loaves.svg` in
+your content repository. Use a transparent background because the header
+uses the silhouette as a mask.
 
 For local development, activate your content repo's virtual environment, install
 an editable checkout of this generator, and build from the content repo:

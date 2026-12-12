@@ -20,8 +20,9 @@ Open <http://127.0.0.1:8765>. Use `--port 9000` if that port is busy.
 1. Choose a page and viewport. The canvas scales to fit, but the iframe keeps
    its actual CSS viewport: mobile 390×844, tablet 820×1180, desktop 1440×1000.
 2. Compare light/dark side by side, reference/current in one scheme, or use a
-   single larger preview. Color scheme uses native iframe inheritance, exercising
-   the real `prefers-color-scheme` rules; no theme classes are injected.
+   single larger preview. The preview reads the inherited iframe color
+   scheme and sets `data-theme` before the page renders. This keeps the two
+   panes independent of saved reader choices and the production dark default.
    Use a current Chromium or Firefox browser for the interactive comparison;
    iframe theme inheritance varies in older browsers. The capture command
    always uses its installed Chromium.

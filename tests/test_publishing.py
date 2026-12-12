@@ -69,6 +69,8 @@ def test_base_path_applies_to_assets_body_links_feed_and_social_metadata(tmp_pro
     assert document.xpath('//link[@rel="stylesheet"]/@href') == [
         '/blog/static/css/style.css', '/blog/static/css/custom.css',
     ]
+    assert document.xpath('//link[@rel="icon"]/@href') == ['/blog/static/images/loaves.svg']
+    assert (tmp_project / 'output/static/images/loaves.svg').is_file()
     assert document.xpath('//img/@src') == ['/blog/static/cover.svg']
     assert '/blog/static/cover.svg' in document.xpath('//nav[@class="main-nav"]/a/@href')
     assert (tmp_project / 'output/static/cover.svg').exists()

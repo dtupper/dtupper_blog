@@ -320,7 +320,7 @@ const cats = [
         'knkkkkkkkykkykkkykky.',
         '.nkkkkkkkkyyykkkkyyy.',
         'nnkkkkkkkkkkkkknnkkkn',
-        '.nnkkkkkkkkkkknppnk..',
+        '.nnkkkkkkkkkkknkknk..',
         '..nkkkkkkkkkkkkkkkn..',
         '.nnknkkkkkkkkkkkknn..',
         '...nnkkknnkkkkkn..n..',

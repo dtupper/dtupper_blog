@@ -117,7 +117,18 @@ button, input, select, textarea { font: inherit; }
     font-weight: 650;
     letter-spacing: -0.045em;
 }
-.site-title::before {
+.site-brand { display: flex; align-items: center; }
+.loaves {
+    background: transparent;
+    font-size: 1.35rem;
+    color: var(--color-text);
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+}
+.loaves:hover { color: var(--color-primary); }
+.loaves:not([hidden]) + .site-title::before { display: none; }
+.loaves::before, .site-title::before {
     content: "";
     display: inline-block;
     width: 1.5em;

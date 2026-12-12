@@ -114,3 +114,40 @@ def test_published_theme_starts_dark_and_remembers_reader_choice(tmp_project):
             playwright.expect(body).to_have_css("background-color", "rgb(12, 23, 40)")
         finally:
             browser.close()
+
+
+def test_zoomies_is_lazy_and_replayable(live_lab):
+    page, url, _ = live_lab
+    requests = []
+    page.on("request", lambda request: requests.append(request.url))
+    page.goto(url + "/current/")
+    assert not any(path.endswith(("/loaves.js", "/loaves.css")) for path in requests)
+    cats = page.get_by_role("button", name="Play with the cats")
+    cats.focus()
+    page.keyboard.press("Enter")
+    game = page.get_by_role("dialog", name="3am zoomies")
+    playwright.expect(game).to_be_visible()
+    assert url + "/current/static/js/loaves.js" in requests
+    picker = game.get_by_role("group", name="Choose your cat")
+    playwright.expect(picker.get_by_role("button", name="Emma")).to_have_attribute("aria-pressed", "true")
+    page.keyboard.press("ArrowLeft")
+    jonesy = picker.get_by_role("button", name="Jonesy")
+    playwright.expect(jonesy).to_have_attribute("aria-pressed", "true")
+    game.get_by_role("button", name="Start").click()
+    playwright.expect(picker).to_be_hidden()
+    playwright.expect(game.locator("p")).to_contain_text("Jonesy leads")
+    playwright.expect(game.get_by_role("button", name="Try again")).to_be_visible(timeout=8000)
+    game.get_by_role("button", name="Change cat").click()
+    playwright.expect(jonesy).to_have_attribute("aria-pressed", "true")
+    picker.get_by_role("button", name="Reilly").click()
+    page.keyboard.press("Space")
+    playwright.expect(game.locator("p")).to_contain_text("Reilly leads")
+    game.locator("canvas").click()
+    playwright.expect(game.get_by_role("button", name="Jump")).to_be_visible()
+    page.keyboard.press("Escape")
+    playwright.expect(game).to_be_hidden()
+    playwright.expect(cats).to_be_focused()
+    cats.click()
+    game.get_by_role("button", name="Close game").click()
+    playwright.expect(game).to_be_hidden()
+    assert page.locator(".site-title").get_attribute("href") == "/current/"

@@ -1,0 +1,100 @@
+.zoomies {
+    width: min(46rem, 96vw);
+    max-width: 96vw;
+    max-height: 96dvh;
+    padding: 0;
+    color: #e9f4ff;
+    background: #0c1728;
+    border: 1px solid #334a6c;
+    border-radius: 1rem;
+    box-shadow: 0 20px 80px #0006;
+    overscroll-behavior: contain;
+}
+.zoomies::backdrop { background: rgb(3 11 25 / 72%); }
+.zoomies header, .zoomies footer {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.6rem 1rem;
+}
+.zoomies h2 { font-size: 1.2rem; margin: 0 auto 0 0; letter-spacing: -0.03em; }
+.zoomies output { color: #9fd2ff; font: bold 0.875rem var(--font-mono); }
+.zoomies button {
+    min-height: 44px;
+    border: 0;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    touch-action: manipulation;
+}
+.zoomies header button { background: transparent; color: inherit; width: 44px; font: 1.6rem/1 sans-serif; }
+.zoomies header button:hover { background: #192e49; }
+.zoomies canvas {
+    display: block;
+    width: 100%;
+    image-rendering: pixelated;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.zoomies footer { justify-content: space-between; padding-block: 0.9rem; }
+.zoomies p { margin: 0; font-size: 0.9rem; color: #bfd5ee; line-height: 1.4; }
+.zoomies footer button {
+    padding: 0.25rem 1.2rem;
+    background: #8bcbff;
+    color: #0c1728;
+    white-space: nowrap;
+}
+.zoomies footer button:hover { background: #b8dfff; }
+@media (max-height: 540px) and (orientation: landscape) {
+    .zoomies { width: min(96vw, max(18rem, (96dvh - 108px) * 400 / 224)); }
+    .zoomies header, .zoomies footer { padding: 0.2rem 0.6rem; }
+    .zoomies p { font-size: 0.8rem; }
+}
+.zoomies .chase { position: relative; }
+.zoomies .cat-picker:not([hidden]) {
+    position: absolute;
+    inset: auto 0 51%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+}
+.zoomies .cat-picker button {
+    position: relative;
+    width: min(94%, 9.5rem);
+    padding: 0.35rem 0.1rem;
+    color: #edf5ff;
+    background: #091831ed;
+    border: 1px solid #6885af;
+    line-height: 1.35;
+}
+.zoomies .cat-picker small {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: #c1dcfa;
+}
+.zoomies .cat-picker button:hover { border-color: #fff; }
+.zoomies .cat-picker [aria-pressed="true"] {
+    color: #101f35;
+    background: #ffda89;
+    border-color: #fff3be;
+}
+.zoomies .cat-picker [aria-pressed="true"] small { color: inherit; }
+.zoomies .cat-picker [aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(50% - 7px);
+    border: 7px solid transparent;
+    border-top-color: #ffda89;
+}
+.zoomies header .change-cat {
+    color: #9fd2ff;
+    width: auto;
+    font: 600 0.85rem var(--font-sans);
+}
+@media (max-width: 450px) {
+    .zoomies header { padding-inline: .6rem; gap: 0.25rem; }
+    .zoomies .cat-picker button { font-size: .89rem; }
+    .zoomies .cat-picker small { font-size: .72rem; }
+}

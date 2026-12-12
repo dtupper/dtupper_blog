@@ -1,6 +1,9 @@
 <header class="site-header">
     <div class="header-content">
-        <a href="{{ site_url('/') }}" class="site-title">{{ site.title }}</a>
+        <div class="site-brand">
+            <button type="button" class="loaves" aria-label="Play with the cats" aria-haspopup="dialog" hidden></button>
+            <a href="{{ site_url('/') }}" class="site-title">{{ site.title }}</a>
+        </div>
         <nav class="main-nav" aria-label="Main navigation">
             {% for item in navigation %}
             {% set nav_url = absolute_url(item.url).rstrip('/') %}

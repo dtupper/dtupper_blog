@@ -67,6 +67,26 @@
     </main>
 
     {% include "partials/footer.html" %}
+    <script>
+    (() => {
+        const cats = document.querySelector('button.loaves');
+        if (!cats || !window.HTMLDialogElement) return;
+        cats.hidden = false;
+        cats.addEventListener('click', async () => {
+            if (cats.getAttribute('aria-busy')) return;
+            cats.setAttribute('aria-busy', 'true');
+            try {
+                const game = await import({{ site_url('static/js/loaves.js')|tojson }});
+                game.play();
+            } catch (error) {
+                console.warn('The cats are asleep.', error);
+                cats.hidden = true;
+            } finally {
+                cats.removeAttribute('aria-busy');
+            }
+        });
+    })();
+    </script>
     <script src="{{ site_url('static/js/recency-badges.js') }}" defer></script>
 </body>
 </html>

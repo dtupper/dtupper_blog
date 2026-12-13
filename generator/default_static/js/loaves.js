@@ -60,6 +60,7 @@ function reset() {
     grace = 0.08;
     trail = [];
     scritches = false;
+    rub = 0;
     score.value = '0 / ' + (furniture.length - 1);
 }
 
@@ -137,7 +138,7 @@ function pointerPosition(event) {
     ];
 }
 
-let scritches = false;
+let scritches = false, rub = 0;
 canvas.onpointermove = event => {
     if (phase !== 'ready') return;
     const [px, py] = pointerPosition(event);
@@ -347,6 +348,36 @@ const coat = {
     y: '#f3c454', g: '#fff4bd',
 };
 
+// Rotate a complete sprite so the pixels don't get seams between them.
+function faceSprite(cat, blink) {
+    const face = document.createElement('canvas');
+    face.width = cat.face[0].length;
+    face.height = cat.face.length;
+    const pixels = face.getContext('2d');
+    const emma = cat === cats[0], reilly = cat === cats[2];
+    cat.face.forEach((row, y) => {
+        for (let x = 0; x < row.length; x++) {
+            const key = row[x];
+            if (key === '.') continue;
+            const closed = blink && (key === 'y' || key === 'g');
+            pixels.fillStyle = closed ? (emma ? coat.d : coat.k) : coat[key];
+            pixels.fillRect(x, y, 1, 1);
+        }
+    });
+    if (blink) {
+        pixels.fillStyle = emma ? coat.d : '#8991ac';
+        const y = reilly ? 10 : 8;
+        for (const x of reilly ? [9, 16] : [5, 12]) {
+            pixels.fillRect(x, y, 3, 1);
+            pixels.fillRect(x + 1, y - 1, 1, 1);
+        }
+    }
+    return face;
+}
+
+const faces = cats.map(cat => ({open: faceSprite(cat, false), closed: faceSprite(cat, true)}));
+ctx.imageSmoothingEnabled = false;
+
 // Local coordinates put the paws at y=0. The collision path stays the same for all three.
 function cat(cx, cy, onFloor, index, landing = 0) {
     const c = cats[index];
@@ -360,8 +391,7 @@ function cat(cx, cy, onFloor, index, landing = 0) {
     const back = -c.back - bob + squash;
     const belly = -c.belly - bob;
     const fur = emma ? coat.b : coat.k;
-    const nuzzle = jonesy && scritches;
-    const lean = nuzzle ? round(3 + 2 * sin(time * 8)) : 0;
+    const nuzzle = jonesy && rub > 0;
     const blink = nuzzle || (time + index * .7) % 3 < .1 || phase === 'caught';
     ctx.save();
     ctx.translate(round(cx), round(cy));
@@ -423,27 +453,19 @@ function cat(cx, cy, onFloor, index, landing = 0) {
         box(-5, back + 1, 3, 1, coat.r);
     }
 
-    const headX = jonesy ? 7 + lean : emma ? 4 : 3;
-    if (nuzzle) box(9, back - 2, 8, 7, fur);
-    const headY = back - lean - (reilly ? 7 : 6) - (onFloor ? 0 : 2);
-    for (let row = 0; row < c.face.length; row++) {
-        const pixels = c.face[row];
-        for (let col = 0; col < pixels.length; col++) {
-            const key = pixels[col];
-            if (key === '.') continue;
-            const closed = blink && (key === 'y' || key === 'g');
-            box(headX + col, headY + row, 1, 1, closed ? (emma ? coat.d : coat.k) : coat[key]);
-        }
+    const headX = jonesy ? 7 : emma ? 4 : 3;
+    const headY = back - (reilly ? 7 : 6) - (onFloor ? 0 : 2);
+    if (nuzzle) {
+        heart(-8, -32);
+        // Pivot under the cheek, keeping the jaw tucked against the shoulder.
+        const lift = rub * rub * (3 - 2 * rub);
+        ctx.translate(headX + 5 + lift, headY + 10 - lift);
+        ctx.rotate(-lift * (.35 + .09 * sin(time * 4)));
+        ctx.translate(-5, -10);
+    } else {
+        ctx.translate(headX, headY);
     }
-    if (blink) {
-        const eyeY = headY + (reilly ? 10 : 8);
-        for (const dx of reilly ? [9, 16] : [5, 12]) {
-            const color = emma ? coat.d : '#8991ac';
-            box(headX + dx, eyeY, 3, 1, color);
-            box(headX + dx + 1, eyeY - 1, 1, 1, color);
-        }
-    }
-    if (nuzzle) heart(-8, -32);
+    ctx.drawImage(blink ? faces[index].closed : faces[index].open, 0, 0);
     ctx.restore();
 }
 
@@ -517,6 +539,7 @@ function draw() {
 function tick(now) {
     const dt = max(0, min((now - last) / 1000, .05));
     time += dt;
+    rub = scritches ? min(1, rub + dt / .32) : max(0, rub - dt / .26);
     last = now;
     // Small steps keep landings reliable at low frame rates.
     const count = Math.ceil(dt * 120);

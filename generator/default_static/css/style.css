@@ -122,22 +122,42 @@ button, input, select, textarea { font: inherit; }
     background: transparent;
     font-size: 1.35rem;
     color: var(--color-text);
-    padding: 0;
+    padding: 0 0.35em 0 0;
+    min-height: 2em;
     border: 0;
     cursor: pointer;
+    touch-action: manipulation;
 }
+.loaves:not([hidden]) { display: flex; align-items: center; }
 .loaves:hover { color: var(--color-primary); }
 .loaves:not([hidden]) + .site-title::before { display: none; }
-.loaves::before, .site-title::before {
+.site-title::before {
     content: "";
     display: inline-block;
     width: 1.5em;
     height: 1.5em;
     margin-right: 0.35em;
     vertical-align: -0.39em;
+}
+.loaves span, .site-title::before {
     background: currentColor;
     -webkit-mask: url("../images/loaves.svg") center / contain no-repeat;
     mask: url("../images/loaves.svg") center / contain no-repeat;
+}
+/* Each cat occupies one third of the logo. Scale it from its paws. */
+.loaves span {
+    width: 0.5em;
+    height: 1.5em;
+    -webkit-mask-size: 300% 100%;
+    mask-size: 300% 100%;
+    transform-origin: 50% 75%;
+    pointer-events: none;
+}
+.loaves span:first-child { -webkit-mask-position: left; mask-position: left; }
+.loaves span:last-child { -webkit-mask-position: right; mask-position: right; }
+.loaves span.awake { transform: scale(1.1, 1.18); }
+@media (prefers-reduced-motion: no-preference) {
+    .loaves span { transition: transform 150ms ease-out; }
 }
 .site-title:hover { text-decoration: none; }
 .main-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; }

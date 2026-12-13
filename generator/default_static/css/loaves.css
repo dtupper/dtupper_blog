@@ -67,19 +67,12 @@
     border: 1px solid #6885af;
     line-height: 1.35;
 }
-.zoomies .cat-picker small {
-    display: block;
-    font-size: 0.78rem;
-    font-weight: 400;
-    color: #c1dcfa;
-}
 .zoomies .cat-picker button:hover { border-color: #fff; }
 .zoomies .cat-picker [aria-pressed="true"] {
     color: #101f35;
     background: #ffda89;
     border-color: #fff3be;
 }
-.zoomies .cat-picker [aria-pressed="true"] small { color: inherit; }
 .zoomies .cat-picker [aria-pressed="true"]::after {
     content: "";
     position: absolute;
@@ -96,5 +89,4 @@
 @media (max-width: 450px) {
     .zoomies header { padding-inline: .6rem; gap: 0.25rem; }
     .zoomies .cat-picker button { font-size: .89rem; }
-    .zoomies .cat-picker small { font-size: .72rem; }
 }

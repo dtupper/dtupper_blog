@@ -1,7 +1,10 @@
 <header class="site-header">
     <div class="header-content">
         <div class="site-brand">
-            <button type="button" class="loaves" aria-label="Play with the cats" aria-haspopup="dialog" hidden></button>
+            <button type="button" class="loaves" aria-label="Play with the cats"
+                    aria-description="Activate three times to start." aria-haspopup="dialog" hidden>
+                <span></span><span></span><span></span>
+            </button>
             <a href="{{ site_url('/') }}" class="site-title">{{ site.title }}</a>
         </div>
         <nav class="main-nav" aria-label="Main navigation">

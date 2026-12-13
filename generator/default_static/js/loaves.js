@@ -270,7 +270,7 @@ function platform(i, sx, width, top) {
 
 // Movement values use canvas pixels and seconds. Reach allows paws to overlap an edge.
 const cats = [
-    {name: 'Emma', trait: 'Steady pace', pace: .88, jump: 276, reach: 4,
+    {name: 'Emma', pace: .88, jump: 276, reach: 4,
      win: 'Emma got it. Reilly woke up the house.',
      hip: 11, back: 17, belly: 5, paw: 3, tail: 13, stride: 5, face: [
         'do...........oo',
@@ -287,7 +287,7 @@ const cats = [
         '..oowwwwwwwww..',
         '...wwwwwwww....',
     ]},
-    {name: 'Jonesy', trait: 'High jumps', pace: 1, jump: 309, reach: 4,
+    {name: 'Jonesy', pace: 1, jump: 309, reach: 4,
      win: 'Jonesy got it. He would like scritches.',
      hip: 13, back: 20, belly: 9, paw: 3, tail: 15, stride: 8, face: [
         'r..............r',
@@ -304,7 +304,7 @@ const cats = [
         '..nkkkkkkkkkkkn.',
         '....kkkkkkkkkk..',
     ]},
-    {name: 'Reilly', trait: 'Extra reach', pace: 1, jump: 276, reach: 15,
+    {name: 'Reilly', pace: 1, jump: 276, reach: 15,
      win: 'Reilly got it. The shelf held.',
      hip: 14, back: 24, belly: 5, paw: 5, tail: 14, stride: 7, face: [
         '...r..............r..',
@@ -333,8 +333,7 @@ let order = [0, 1, 2];
 
 for (const index of lineup) {
     const button = document.createElement('button');
-    const {name, trait} = cats[index];
-    button.innerHTML = name + '<small>' + trait + '</small>';
+    button.textContent = cats[index].name;
     button.onclick = () => {
         choose(index);
         action.focus({preventScroll: true});

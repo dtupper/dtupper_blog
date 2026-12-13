@@ -71,17 +71,29 @@
     (() => {
         const cats = document.querySelector('button.loaves');
         if (!cats || !window.HTMLDialogElement) return;
+        const loaves = cats.querySelectorAll('span');
+        if (!loaves.length) return;
+        let clicks = 0;
         cats.hidden = false;
         cats.addEventListener('click', async () => {
             if (cats.getAttribute('aria-busy')) return;
+            loaves[clicks++].classList.add('awake');
+            if (clicks < loaves.length) return;
+
             cats.setAttribute('aria-busy', 'true');
             try {
-                const game = await import({{ site_url('static/js/loaves.js')|tojson }});
+                // Let the last cat finish growing even if the module is cached.
+                const [game] = await Promise.all([
+                    import({{ site_url('static/js/loaves.js')|tojson }}),
+                    new Promise(resolve => setTimeout(resolve, 220)),
+                ]);
                 game.play();
             } catch (error) {
                 console.warn('The cats are asleep.', error);
                 cats.hidden = true;
             } finally {
+                clicks = 0;
+                loaves.forEach(cat => cat.classList.remove('awake'));
                 cats.removeAttribute('aria-busy');
             }
         });
